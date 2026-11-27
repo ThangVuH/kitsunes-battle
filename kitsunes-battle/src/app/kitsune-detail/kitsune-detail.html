@@ -1,1 +1,29 @@
-<p>kitsune-detail works!</p>
+@if (kitsune) {
+  <section class="detail">
+    <h1>{{ kitsune.nom }}</h1>
+    <p>{{ kitsune.description }}</p>
+
+    <ul>
+      <li><strong>PV :</strong> {{ kitsune.pv }}</li>
+      <li><strong>Force :</strong> {{ kitsune.force }}</li>
+      <li><strong>Vitesse :</strong> {{ kitsune.vitesse }}</li>
+      <li><strong>En repos :</strong> {{ kitsune.enRepos ? 'Oui' : 'Non' }}</li>
+      <li><strong>Victoires :</strong> {{ kitsune.victoires }}</li>
+      <li><strong>Boost :</strong> {{ kitsune.boost ? 'Oui' : 'Non' }}</li>
+    </ul>
+
+    <button (click)="tenterBoost()" [disabled]="boutonDesactive">
+      Tenter le boost
+    </button>
+
+    @if (kitsune.boost) {
+      <p class="succes"> Boost obtenu !</p>
+    } @else if (echecs >= maxEchecs) {
+      <p class="echec">Trop d'échecs, le bouton est désactivé.</p>
+    } @else if (echecs > 0) {
+      <p>Raté ! Échecs : {{ echecs }} / {{ maxEchecs }}</p>
+    }
+  </section>
+} @else {
+  <app-kitsune-not-found />
+}
