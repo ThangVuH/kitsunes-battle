@@ -1,0 +1,19 @@
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  background: #2b2b3a;
+}
+
+a {
+  color: white;
+  text-decoration: none;
+}
+
+a.active {
+  font-weight: bold;
+  text-decoration: underline;
+}
