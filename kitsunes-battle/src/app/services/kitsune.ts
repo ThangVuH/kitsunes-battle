@@ -4,15 +4,15 @@ import { Kitsune } from '../models/kitsune';
 @Injectable({ providedIn: 'root' })
 export class KitsuneService {
   private kitsunes: Kitsune[] = [
-    { nom: 'Akira', description: '...', pv: 100, force: 12, vitesse: 8,
+    { nom: 'Akira', description: 'hey', pv: 100, force: 12, vitesse: 8,
+      enRepos: false, victoires: 3, boost: true },
+    { nom: 'Bob', description: 'hi', pv: 120, force: 10, vitesse: 5,
+      enRepos: true, victoires: 0, boost: false },
+    { nom: 'Celine', description: '...', pv: 110, force: 8, vitesse: 6,
       enRepos: false, victoires: 0, boost: false },
-    { nom: 'Bob', description: '...', pv: 100, force: 10, vitesse: 5,
-      enRepos: false, victoires: 0, boost: false },
-    { nom: 'Celine', description: '...', pv: 100, force: 8, vitesse: 6,
-      enRepos: false, victoires: 0, boost: false },
-    { nom: 'Dylan', description: '...', pv: 100, force: 14, vitesse: 10,
-      enRepos: false, victoires: 0, boost: false },
-    { nom: 'Eric', description: '...', pv: 100, force: 11, vitesse: 9,
+    { nom: 'Dylan', description: '...', pv: 150, force: 14, vitesse: 10,
+      enRepos: true, victoires: 5, boost: true },
+    { nom: 'Eric', description: '...', pv: 95, force: 11, vitesse: 9,
       enRepos: false, victoires: 0, boost: false },
   ];
 

@@ -1,1 +1,13 @@
-<p>kitsune-list works!</p>
+<h1>Les Kitsunes</h1>
+
+<ul>
+  @for (k of kitsunes; track k.nom) {
+    <li [class.boost]="k.boost">
+      <a [routerLink]="['/kitsunes', k.nom]">{{ k.nom }}</a>
+      <span>{{ k.enRepos ? 'En repos' : 'Disponible' }}</span>
+      @if (k.boost) {
+        <span class="badge">Boost</span>
+      }
+    </li>
+  }
+</ul>
