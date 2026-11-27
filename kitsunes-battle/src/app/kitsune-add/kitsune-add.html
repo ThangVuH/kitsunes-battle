@@ -1,1 +1,53 @@
-<p>kitsune-add works!</p>
+<section class="add">
+  <h1>Ajouter un kitsune</h1>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <label>
+      Nom
+      <input type="text" formControlName="nom" />
+    </label>
+    @if (form.controls.nom.touched && form.controls.nom.errors) {
+      <p class="erreur">
+        @if (form.controls.nom.errors['required']) {
+          Le nom est obligatoire.
+        } @else if (form.controls.nom.errors['nomUtilise']) {
+          Ce nom est déjà utilisé par un autre kitsune.
+        }
+      </p>
+    }
+
+    <label>
+      Description
+      <textarea formControlName="description"></textarea>
+    </label>
+    @if (form.controls.description.touched && form.controls.description.errors) {
+      <p class="erreur">La description est obligatoire.</p>
+    }
+
+    <label>
+      PV
+      <input type="number" formControlName="pv" />
+    </label>
+    @if (form.controls.pv.touched && form.controls.pv.errors) {
+      <p class="erreur">Les PV doivent être un nombre supérieur à 0.</p>
+    }
+
+    <label>
+      Force
+      <input type="number" formControlName="force" />
+    </label>
+    @if (form.controls.force.touched && form.controls.force.errors) {
+      <p class="erreur">La force doit être un nombre supérieur à 0.</p>
+    }
+
+    <label>
+      Vitesse
+      <input type="number" formControlName="vitesse" />
+    </label>
+    @if (form.controls.vitesse.touched && form.controls.vitesse.errors) {
+      <p class="erreur">La vitesse doit être un nombre supérieur à 0.</p>
+    }
+
+    <button type="submit" [disabled]="form.invalid">Créer le kitsune</button>
+  </form>
+</section>
