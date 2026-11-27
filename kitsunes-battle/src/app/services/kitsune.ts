@@ -1,5 +1,7 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { Kitsune } from '../models/kitsune';
+
+const DUREE_REPOS_MS = 60_000;
 
 @Injectable({ providedIn: 'root' })
 export class KitsuneService {
@@ -23,4 +25,15 @@ export class KitsuneService {
   }
 
   add(k: Kitsune): void { this.kitsunes.push(k); }
+  
+  readonly changements = signal(0);
+  mettreEnRepos(k: Kitsune): void {
+    k.enRepos = true;
+    this.changements.update(n => n + 1);
+
+    setTimeout(() => {
+      k.enRepos = false;
+      this.changements.update(n => n + 1);
+    }, DUREE_REPOS_MS);
+  }
 }

@@ -1,1 +1,35 @@
-<p>battle works!</p>
+<section class="battle">
+  <h1>Bataille</h1>
+
+  @if (disponibles().length < 2) {
+    <p>Il n'y a pas assez de kitsunes disponibles pour un combat.</p>
+  }
+
+  <ul>
+    @for (k of disponibles(); track k.nom) {
+      <li [class.boost]="k.boost" [class.choisi]="estSelectionne(k)">
+        <label>
+          <input
+            type="checkbox"
+            [checked]="estSelectionne(k)"
+            [disabled]="enCombat() || (!estSelectionne(k) && selection().length >= 2)"
+            (change)="basculer(k)"
+          />
+          <strong>{{ k.nom }}</strong>
+          @if (k.boost) { <span class="badge"> Boost</span> }
+        </label>
+        <small>PV {{ k.pv }} · Force {{ k.force }} · Vitesse {{ k.vitesse }}</small>
+      </li>
+    }
+  </ul>
+
+  <button (click)="combattre()" [disabled]="!peutCombattre()">Combat !</button>
+
+  @if (enCombat()) {
+    <p class="en-cours"> Le combat est en cours...</p>
+  }
+
+  @if (resultat(); as r) {
+    <p class="resultat">{{ r }}</p>
+  }
+</section>
